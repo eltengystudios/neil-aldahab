@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="مطعم نيل الذهب سوهاج — أشهى المأكولات المصرية الأصيلة، مشويات طازجة، توصيل سريع داخل سوهاج. اطلب الآن عبر واتساب.">
+<meta name="keywords" content="مطعم سوهاج, مطعم نيل الذهب, مشويات سوهاج, اكل مصري, توصيل سوهاج">
+<meta name="author" content="مطعم نيل الذهب">
+<meta property="og:title" content="مطعم نيل الذهب — سوهاج">
+<meta property="og:description" content="أشهى الأطباق المصرية الأصيلة في سوهاج منذ ٢٠١٠">
+<meta property="og:type" content="restaurant">
+<title>مطعم نيل الذهب — سوهاج | أصالة المذاق المصري</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   RESET & VARIABLES
+============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --gold:#C9922A;--gold-light:#E8B84B;--gold-pale:#FDF3DC;
+  --dark:#1A1008;--dark2:#2C1C06;--brown:#5C3A10;
+  --cream:#FBF6EE;--warm-white:#FEFCF8;
+  --sage:#7A9A6A;--border:rgba(201,146,42,0.2);
+  --shadow:rgba(26,16,8,0.15);
+  --font-display:'Amiri',serif;--font-body:'Tajawal',sans-serif;
+  --radius-sm:8px;--radius-md:14px;--radius-lg:20px;--radius-xl:28px;
+  --transition:0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* DARK MODE */
+[data-theme="dark"]{
+  --dark:#F5EFE6;--dark2:#EDE4D8;--brown:#D4AA70;
+  --cream:#1E1208;--warm-white:#150D04;
+  --gold-pale:#2C1C06;--border:rgba(201,146,42,0.25);
+  --shadow:rgba(0,0,0,0.4);
+}
+[data-theme="dark"] body{background:#150D04;color:#F5EFE6}
+[data-theme="dark"] nav{background:rgba(21,13,4,0.96)}
+[data-theme="dark"] .mobile-nav{background:#1E1208}
+[data-theme="dark"] .about-badge-card,[data-theme="dark"] .value-card{background:#1E1208}
+[data-theme="dark"] #menu{background:#150D04}
+[data-theme="dark"] .menu-card{background:#1E1208;border-color:rgba(201,146,42,0.2)}
+[data-theme="dark"] .card-name{color:#F5EFE6}
+[data-theme="dark"] .search-wrap input{background:rgba(255,255,255,0.06);color:#F5EFE6;border-color:rgba(201,146,42,0.2)}
+[data-theme="dark"] .cart-panel{background:#1E1208}
+[data-theme="dark"] .cart-item{background:#2C1C06;border-color:rgba(201,146,42,0.15)}
+[data-theme="dark"] .hero-dish-card{background:#1E1208}
+[data-theme="dark"] .hero-dish-info .dish-name{color:#F5EFE6}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:var(--warm-white);
+  color:var(--dark);
+  overflow-x:hidden;
+  font-size:16px;line-height:1.7;
+  transition:background var(--transition),color var(--transition);
+}
+
+/* ===== LOADING SCREEN ===== */
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--dark2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1.5rem;transition:opacity 0.5s,visibility 0.5s;
+}
+#loader.hidden{opacity:0;visibility:hidden}
+.loader-logo{
+  font-family:var(--font-display);font-size:2.5rem;
+  color:var(--gold);letter-spacing:0.05em;
+}
+.loader-bar{
+  width:180px;height:3px;background:rgba(255,255,255,0.1);
+  border-radius:10px;overflow:hidden;
+}
+.loader-fill{
+  height:100%;background:var(--gold);border-radius:10px;
+  animation:loadFill 1.8s ease forwards;
+}
+@keyframes loadFill{from{width:0}to{width:100%}}
+.loader-text{font-size:0.85rem;color:rgba(255,255,255,0.4);font-weight:300}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;right:0;left:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;height:68px;
+  background:rgba(254,252,248,0.97);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:box-shadow var(--transition),background var(--transition);
+}
+nav.scrolled{box-shadow:0 4px 30px var(--shadow)}
+.nav-logo{
+  font-family:var(--font-display);font-size:1.5rem;font-weight:700;
+  color:var(--dark);text-decoration:none;
+  display:flex;align-items:center;gap:0.4rem;
+}
+.nav-logo-dot{
+  width:7px;height:7px;background:var(--gold);
+  border-radius:50%;margin-top:2px;
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.4);opacity:0.7}}
+
+.nav-links{display:flex;align-items:center;gap:1.75rem;list-style:none}
+.nav-links a{
+  font-size:0.88rem;font-weight:500;color:var(--brown);
+  text-decoration:none;transition:color var(--transition);
+  position:relative;padding-bottom:3px;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:0;right:0;
+  width:0;height:2px;background:var(--gold);
+  border-radius:1px;transition:width var(--transition);
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{
+  background:var(--gold) !important;color:#fff !important;
+  padding:0.5rem 1.2rem !important;border-radius:var(--radius-sm) !important;
+  font-weight:700 !important;box-shadow:0 4px 14px rgba(201,146,42,0.35);
+  transition:background var(--transition),transform var(--transition),box-shadow var(--transition) !important;
+}
+.nav-cta:hover{background:var(--dark) !important;transform:translateY(-1px) !important;box-shadow:0 6px 20px rgba(26,16,8,0.25) !important}
+.nav-cta::after{display:none !important}
+
+/* Cart icon in nav */
+.nav-cart-btn{
+  position:relative;background:none;border:1.5px solid var(--border);
+  width:40px;height:40px;border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--brown);transition:all var(--transition);
+  font-size:1.1rem;
+}
+.nav-cart-btn:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-pale)}
+.cart-count{
+  position:absolute;top:-6px;left:-6px;
+  background:var(--gold);color:#fff;
+  font-size:0.62rem;font-weight:700;
+  width:18px;height:18px;border-radius:50%;
+  display:none;align-items:center;justify-content:center;
+  font-family:var(--font-body);
+}
+.cart-count.show{display:flex}
+
+/* Dark mode toggle */
+.theme-btn{
+  background:none;border:1.5px solid var(--border);
+  width:40px;height:40px;border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--brown);font-size:1.1rem;
+  transition:all var(--transition);
+}
+.theme-btn:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-pale)}
+
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;cursor:pointer;padding:4px;
+}
+.hamburger span{
+  display:block;width:24px;height:2px;
+  background:var(--dark);border-radius:2px;transition:all 0.35s;
+}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.mobile-nav{
+  display:none;position:fixed;
+  top:68px;right:0;left:0;
+  background:var(--warm-white);
+  border-bottom:1px solid var(--border);
+  padding:1.5rem 5%;
+  flex-direction:column;gap:0.25rem;
+  z-index:499;
+  box-shadow:0 12px 40px var(--shadow);
+  transform:translateY(-10px);opacity:0;
+  transition:transform 0.35s ease,opacity 0.35s ease;
+}
+.mobile-nav.open{display:flex;transform:translateY(0);opacity:1}
+.mobile-nav a{
+  font-size:1rem;font-weight:500;color:var(--dark);
+  text-decoration:none;padding:0.75rem 0;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:0.75rem;
+  transition:color var(--transition),padding-right var(--transition);
+}
+.mobile-nav a:hover{color:var(--gold);padding-right:0.5rem}
+.mobile-nav a:last-child{border-bottom:none}
+
+/* ===== CART PANEL ===== */
+.cart-overlay{
+  position:fixed;inset:0;background:rgba(26,16,8,0.5);
+  z-index:600;opacity:0;visibility:hidden;
+  transition:opacity var(--transition),visibility var(--transition);
+  backdrop-filter:blur(4px);
+}
+.cart-overlay.open{opacity:1;visibility:visible}
+.cart-panel{
+  position:fixed;top:0;left:0;bottom:0;
+  width:min(400px,100vw);
+  background:var(--warm-white);
+  z-index:601;
+  transform:translateX(-100%);
+  transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);
+  display:flex;flex-direction:column;
+  box-shadow:8px 0 40px rgba(26,16,8,0.2);
+}
+.cart-panel.open{transform:translateX(0)}
+.cart-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.5rem;border-bottom:1px solid var(--border);
+}
+.cart-header h3{
+  font-family:var(--font-display);font-size:1.3rem;color:var(--dark);
+}
+.cart-close{
+  background:none;border:none;cursor:pointer;
+  font-size:1.3rem;color:var(--brown);
+  width:36px;height:36px;border-radius:var(--radius-sm);
+  display:flex;align-items:center;justify-content:center;
+  transition:background var(--transition),color var(--transition);
+}
+.cart-close:hover{background:var(--gold-pale);color:var(--gold)}
+.cart-body{flex:1;overflow-y:auto;padding:1rem 1.5rem;display:flex;flex-direction:column;gap:0.75rem}
+.cart-empty{
+  flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:0.75rem;color:var(--brown);opacity:0.6;
+  font-size:0.95rem;text-align:center;
+}
+.cart-empty-icon{font-size:3rem;opacity:0.5}
+.cart-item{
+  background:var(--cream);border-radius:var(--radius-md);
+  border:1px solid var(--border);padding:0.85rem 1rem;
+  display:flex;align-items:center;gap:0.75rem;
+  animation:cartSlideIn 0.3s ease;
+}
+@keyframes cartSlideIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+.cart-item-name{flex:1;font-size:0.9rem;font-weight:600;color:var(--dark);line-height:1.3}
+.cart-item-price{font-family:var(--font-display);font-size:0.95rem;color:var(--gold);font-weight:700;white-space:nowrap}
+.cart-qty{display:flex;align-items:center;gap:0.4rem}
+.qty-btn{
+  width:26px;height:26px;border-radius:6px;
+  border:1px solid var(--border);background:var(--warm-white);
+  cursor:pointer;font-size:0.9rem;font-weight:700;color:var(--brown);
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--transition);
+}
+.qty-btn:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+.qty-num{font-size:0.85rem;font-weight:700;min-width:16px;text-align:center;color:var(--dark)}
+.cart-footer{
+  padding:1.25rem 1.5rem;border-top:1px solid var(--border);
+  display:flex;flex-direction:column;gap:0.75rem;
+}
+.cart-total-row{
+  display:flex;justify-content:space-between;align-items:center;
+}
+.cart-total-label{font-size:0.85rem;color:var(--brown);font-weight:500}
+.cart-total-val{
+  font-family:var(--font-display);font-size:1.3rem;
+  color:var(--gold);font-weight:700;
+}
+.btn-cart-order{
+  background:var(--gold);color:#fff;
+  padding:0.95rem;border-radius:var(--radius-sm);
+  border:none;cursor:pointer;
+  font-family:var(--font-body);font-size:1rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:0.5rem;
+  transition:all var(--transition);
+  box-shadow:0 4px 16px rgba(201,146,42,0.3);
+}
+.btn-cart-order:hover{background:#128C7E;transform:translateY(-1px)}
+.btn-cart-clear{
+  background:none;border:1px solid rgba(192,57,43,0.3);
+  color:#C0392B;padding:0.6rem;border-radius:var(--radius-sm);
+  cursor:pointer;font-family:var(--font-body);font-size:0.85rem;font-weight:600;
+  transition:all var(--transition);
+}
+.btn-cart-clear:hover{background:rgba(192,57,43,0.08)}
+
+/* ===== HERO ===== */
+#hero{
+  min-height:100vh;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+}
+.hero-bg-img{
+  position:absolute;inset:0;z-index:0;
+  background:url('https://images.unsplash.com/photo-1544025162-d76694265947?w=1400&q=80&auto=format&fit=crop') center/cover no-repeat;
+}
+.hero-bg-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(100deg,rgba(26,16,8,0.88) 0%,rgba(26,16,8,0.6) 50%,rgba(26,16,8,0.3) 100%);
+}
+.hero-inner{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;gap:3rem;
+  padding:100px 5% 60px;
+  width:100%;max-width:1400px;margin:auto;
+}
+.hero-text{animation:heroIn 1s ease both}
+@keyframes heroIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(201,146,42,0.15);
+  border:1px solid rgba(201,146,42,0.4);
+  color:var(--gold-light);
+  font-size:0.8rem;font-weight:700;letter-spacing:0.08em;
+  padding:0.45rem 1.1rem;border-radius:100px;
+  margin-bottom:1.5rem;backdrop-filter:blur(8px);
+}
+.hero-badge-dot{
+  width:6px;height:6px;background:var(--gold-light);
+  border-radius:50%;animation:pulse 2s infinite;
+}
+h1.hero-title{
+  font-family:var(--font-display);
+  font-size:clamp(2.4rem,5vw,4rem);
+  line-height:1.18;color:#fff;
+  margin-bottom:1.25rem;
+}
+h1.hero-title .gold{color:var(--gold-light)}
+h1.hero-title .underline{
+  position:relative;display:inline-block;
+}
+h1.hero-title .underline::after{
+  content:'';position:absolute;bottom:-5px;right:0;left:0;
+  height:3px;background:var(--gold-light);border-radius:2px;
+  animation:lineGrow 1.2s 0.6s ease both;
+}
+@keyframes lineGrow{from{width:0;right:auto;left:0}to{width:100%}}
+.hero-sub{
+  font-size:1.05rem;font-weight:300;line-height:1.9;
+  color:rgba(255,255,255,0.75);max-width:480px;margin-bottom:2.5rem;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-gold{
+  background:var(--gold);color:#fff;
+  padding:0.95rem 2.2rem;border-radius:var(--radius-sm);
+  font-family:var(--font-body);font-size:1rem;font-weight:700;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:all var(--transition);display:inline-flex;align-items:center;gap:0.5rem;
+  box-shadow:0 4px 20px rgba(201,146,42,0.4);
+}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,146,42,0.45)}
+.btn-outline-light{
+  border:2px solid rgba(255,255,255,0.5);color:#fff;
+  padding:0.95rem 2.2rem;border-radius:var(--radius-sm);
+  font-family:var(--font-body);font-size:1rem;font-weight:700;
+  text-decoration:none;display:inline-flex;align-items:center;gap:0.5rem;
+  transition:all var(--transition);background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(8px);cursor:pointer;
+}
+.btn-outline-light:hover{background:rgba(255,255,255,0.15);border-color:#fff;transform:translateY(-2px)}
+.hero-stats{
+  display:flex;gap:2.5rem;margin-top:3rem;
+  padding-top:2rem;border-top:1px solid rgba(255,255,255,0.15);
+}
+.stat .num{
+  font-family:var(--font-display);font-size:2.2rem;font-weight:700;
+  color:#fff;display:block;line-height:1;
+}
+.stat .num .g{color:var(--gold-light)}
+.stat .lbl{font-size:0.76rem;font-weight:500;color:rgba(255,255,255,0.55);margin-top:5px;display:block}
+
+/* Hero card */
+.hero-visual{
+  position:relative;z-index:1;
+  animation:heroIn2 1s 0.2s ease both;
+}
+@keyframes heroIn2{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+.hero-dish-card{
+  background:rgba(254,252,248,0.97);border-radius:var(--radius-xl);
+  border:1px solid rgba(201,146,42,0.2);overflow:hidden;
+  box-shadow:0 30px 80px rgba(26,16,8,0.3);
+  backdrop-filter:blur(12px);
+  transition:transform var(--transition),box-shadow var(--transition);
+}
+.hero-dish-card:hover{transform:translateY(-6px);box-shadow:0 40px 90px rgba(26,16,8,0.35)}
+.hero-dish-img{
+  height:280px;position:relative;overflow:hidden;
+}
+.hero-dish-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.6s ease;
+}
+.hero-dish-card:hover .hero-dish-img img{transform:scale(1.05)}
+.hero-dish-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,16,8,0.25),transparent 60%);
+}
+.hero-dish-info{padding:1.5rem 1.5rem 1.75rem}
+.dish-tag{font-size:0.72rem;font-weight:700;letter-spacing:0.12em;color:var(--gold);margin-bottom:0.4rem}
+.dish-name{font-family:var(--font-display);font-size:1.3rem;color:var(--dark);margin-bottom:0.35rem}
+.dish-desc{font-size:0.84rem;color:var(--brown);font-weight:300;line-height:1.6}
+.dish-price{
+  font-family:var(--font-display);font-size:1.5rem;
+  color:var(--gold);font-weight:700;margin-top:0.85rem;
+  display:flex;align-items:baseline;gap:0.35rem;
+}
+.dish-price small{font-size:0.85rem;color:var(--brown);font-weight:400}
+.hero-float{
+  position:absolute;top:16px;left:-18px;
+  background:rgba(26,16,8,0.92);color:var(--gold-pale);
+  padding:0.8rem 1.1rem;border-radius:var(--radius-md);
+  font-size:0.82rem;font-weight:700;
+  box-shadow:0 8px 28px rgba(26,16,8,0.3);
+  animation:floatUpDown 4s ease-in-out infinite;
+  text-align:center;line-height:1.4;backdrop-filter:blur(8px);
+}
+.hero-float .icon{font-size:1.4rem;display:block;margin-bottom:3px}
+.hero-float2{
+  position:absolute;bottom:-14px;right:-14px;
+  background:var(--gold);color:#fff;
+  padding:0.8rem 1.1rem;border-radius:var(--radius-md);
+  font-size:0.82rem;font-weight:700;
+  box-shadow:0 8px 28px rgba(201,146,42,0.35);
+  animation:floatUpDown 4s 1.5s ease-in-out infinite;
+  display:flex;align-items:center;gap:0.5rem;
+}
+@keyframes floatUpDown{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ===== MARQUEE ===== */
+.marquee-wrap{
+  background:linear-gradient(90deg,var(--dark2),var(--gold),var(--dark2));
+  background-size:200% 100%;
+  animation:gradientShift 6s ease infinite;
+  padding:0.85rem 0;overflow:hidden;white-space:nowrap;
+}
+@keyframes gradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.marquee-track{display:inline-flex;gap:3rem;animation:marqueeRtl 25s linear infinite}
+@keyframes marqueeRtl{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-item{
+  font-size:0.88rem;font-weight:700;color:#fff;
+  display:flex;align-items:center;gap:0.75rem;letter-spacing:0.04em;
+}
+.mdot{width:5px;height:5px;background:rgba(255,255,255,0.45);border-radius:50%;flex-shrink:0}
+
+/* ===== ABOUT ===== */
+#about{
+  padding:7rem 5%;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+  background:var(--cream);
+}
+.about-img-area{position:relative}
+.about-main-frame{
+  width:100%;aspect-ratio:4/5;
+  border-radius:var(--radius-lg);overflow:hidden;
+  box-shadow:0 24px 60px var(--shadow);
+  position:relative;
+}
+.about-main-frame img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.8s ease;
+}
+.about-main-frame:hover img{transform:scale(1.04)}
+.about-main-frame::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,16,8,0.55) 0%,transparent 55%);
+}
+.about-caption{
+  position:absolute;bottom:24px;right:24px;left:24px;
+  color:#fff;z-index:1;
+}
+.about-caption .year{
+  font-family:var(--font-display);font-size:2.8rem;
+  font-weight:700;line-height:1;
+}
+.about-caption .since{font-size:0.82rem;opacity:0.8;margin-top:4px}
+.about-badge-card{
+  position:absolute;top:-22px;left:-22px;
+  background:var(--warm-white);border:1px solid var(--border);
+  border-radius:var(--radius-md);padding:1.25rem 1.5rem;
+  box-shadow:0 16px 40px var(--shadow);
+  text-align:center;min-width:150px;
+  transition:transform var(--transition),box-shadow var(--transition);
+}
+.about-badge-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px var(--shadow)}
+.about-badge-card .bc-icon{font-size:1.8rem;margin-bottom:0.4rem;display:block}
+.about-badge-card .bc-val{
+  font-family:var(--font-display);font-size:1.6rem;
+  color:var(--dark);font-weight:700;display:block;
+}
+.about-badge-card .bc-desc{font-size:0.75rem;color:var(--brown);margin-top:3px;display:block}
+
+.eyebrow{
+  font-size:0.73rem;font-weight:700;letter-spacing:0.14em;
+  color:var(--gold);display:block;margin-bottom:0.75rem;
+  text-transform:uppercase;
+}
+.section-title{
+  font-family:var(--font-display);
+  font-size:clamp(1.8rem,3vw,2.6rem);
+  line-height:1.2;color:var(--dark);
+  margin-bottom:1.1rem;
+}
+.section-title span{color:var(--gold)}
+.body-text{
+  font-size:0.97rem;font-weight:300;line-height:1.9;
+  color:var(--brown);margin-bottom:1.2rem;
+}
+.values-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.value-card{
+  background:var(--warm-white);border:1px solid var(--border);
+  border-radius:var(--radius-md);padding:1.15rem;
+  display:flex;align-items:flex-start;gap:0.85rem;
+  transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition);
+}
+.value-card:hover{transform:translateY(-4px);box-shadow:0 12px 30px var(--shadow);border-color:var(--gold)}
+.val-icon{
+  width:42px;height:42px;border-radius:10px;
+  background:var(--gold-pale);display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+  transition:background var(--transition);
+}
+.value-card:hover .val-icon{background:var(--gold-light)}
+.val-title{font-size:0.88rem;font-weight:700;color:var(--dark);margin-bottom:3px}
+.val-text{font-size:0.78rem;color:var(--brown);line-height:1.55;font-weight:300}
+
+/* ===== MENU ===== */
+#menu{padding:7rem 5%;background:var(--warm-white)}
+
+.menu-controls{
+  display:flex;flex-direction:column;gap:1.5rem;
+  align-items:center;margin-bottom:2.5rem;
+}
+.search-wrap{
+  position:relative;width:100%;max-width:440px;
+}
+.search-wrap input{
+  width:100%;padding:0.85rem 1rem 0.85rem 3rem;
+  border-radius:100px;border:1.5px solid var(--border);
+  background:var(--cream);color:var(--dark);
+  font-family:var(--font-body);font-size:0.95rem;
+  outline:none;transition:border-color var(--transition),box-shadow var(--transition);
+  direction:rtl;
+}
+.search-wrap input:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 4px rgba(201,146,42,0.12);
+}
+.search-wrap input::placeholder{color:rgba(92,58,16,0.4)}
+.search-icon{
+  position:absolute;left:1rem;top:50%;transform:translateY(-50%);
+  color:var(--brown);opacity:0.5;font-size:1rem;pointer-events:none;
+}
+.no-results{
+  text-align:center;padding:3rem;color:var(--brown);
+  font-size:1rem;opacity:0.7;display:none;
+  grid-column:1/-1;
+}
+.no-results.show{display:block}
+
+.menu-cats{display:flex;justify-content:center;flex-wrap:wrap;gap:0.6rem}
+.cat-btn{
+  padding:0.55rem 1.4rem;border-radius:100px;
+  border:1.5px solid var(--border);background:transparent;
+  font-family:var(--font-body);font-size:0.88rem;font-weight:600;
+  color:var(--brown);cursor:pointer;
+  transition:all var(--transition);
+}
+.cat-btn:hover,.cat-btn.active{
+  background:var(--dark);color:var(--gold-pale);
+  border-color:var(--dark);transform:translateY(-1px);
+  box-shadow:0 4px 14px rgba(26,16,8,0.2);
+}
+
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+  gap:1.5rem;margin-top:2.5rem;
+}
+.menu-card{
+  background:var(--warm-white);border-radius:var(--radius-lg);
+  border:1px solid var(--border);overflow:hidden;
+  transition:transform var(--transition),box-shadow var(--transition),border-color var(--transition);
+  animation:cardIn 0.45s ease both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.menu-card:hover{transform:translateY(-6px);box-shadow:0 20px 48px rgba(26,16,8,0.13);border-color:rgba(201,146,42,0.35)}
+.card-img-wrap{position:relative;height:185px;overflow:hidden}
+.card-img-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.55s ease;
+}
+.menu-card:hover .card-img-wrap img{transform:scale(1.08)}
+.card-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,16,8,0.3),transparent 60%);
+  transition:opacity var(--transition);
+}
+.menu-card:hover .card-img-overlay{opacity:0.5}
+.card-badge{
+  position:absolute;top:12px;right:12px;
+  background:rgba(26,16,8,0.8);color:var(--gold-pale);
+  font-size:0.67rem;font-weight:700;
+  padding:0.28rem 0.7rem;border-radius:100px;
+  backdrop-filter:blur(6px);letter-spacing:0.05em;
+}
+.card-body{padding:1.25rem}
+.card-name{
+  font-family:var(--font-display);font-size:1.1rem;
+  color:var(--dark);margin-bottom:0.35rem;line-height:1.3;
+}
+.card-desc{
+  font-size:0.82rem;color:var(--brown);
+  line-height:1.65;font-weight:300;margin-bottom:1rem;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.card-footer{
+  display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--border);padding-top:0.9rem;gap:0.5rem;
+}
+.card-price{
+  font-family:var(--font-display);font-size:1.15rem;
+  color:var(--gold);font-weight:700;
+}
+.card-price .cur{font-size:0.78rem;font-weight:500;color:var(--brown)}
+.add-cart-btn{
+  background:var(--dark);color:var(--gold-pale);
+  border:none;padding:0.5rem 1rem;border-radius:var(--radius-sm);
+  font-family:var(--font-body);font-size:0.8rem;font-weight:700;
+  cursor:pointer;transition:all var(--transition);
+  display:flex;align-items:center;gap:0.35rem;white-space:nowrap;
+}
+.add-cart-btn:hover{background:var(--gold);transform:scale(1.04)}
+.add-cart-btn.added{background:var(--sage);animation:addPop 0.35s ease}
+@keyframes addPop{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+
+/* ===== CONTACT ===== */
+#contact{
+  padding:7rem 5%;
+  background:var(--dark2);
+  position:relative;overflow:hidden;
+}
+#contact::before{
+  content:'';position:absolute;
+  top:-120px;left:-120px;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,146,42,0.07),transparent 70%);
+  pointer-events:none;
+}
+#contact::after{
+  content:'';position:absolute;
+  bottom:-80px;right:-80px;width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,146,42,0.05),transparent 70%);
+  pointer-events:none;
+}
+#contact .eyebrow{color:var(--gold-light)}
+#contact .section-title{color:var(--cream)}
+#contact .section-title span{color:var(--gold-light)}
+#contact .body-text{color:rgba(251,246,238,0.6)}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;margin-top:3rem;align-items:start;
+  position:relative;z-index:1;
+}
+.contact-info{display:flex;flex-direction:column;gap:1rem}
+.info-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1.1rem 1.25rem;border-radius:var(--radius-md);
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(201,146,42,0.12);
+  transition:background var(--transition),border-color var(--transition),transform var(--transition);
+}
+.info-item:hover{background:rgba(255,255,255,0.08);border-color:rgba(201,146,42,0.25);transform:translateX(-4px)}
+.info-icon{
+  width:46px;height:46px;border-radius:12px;
+  background:rgba(201,146,42,0.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.15rem;flex-shrink:0;
+  transition:background var(--transition);
+}
+.info-item:hover .info-icon{background:rgba(201,146,42,0.25)}
+.info-label{font-size:0.7rem;font-weight:700;letter-spacing:0.12em;color:var(--gold);margin-bottom:0.25rem;text-transform:uppercase}
+.info-val{font-size:0.95rem;color:var(--cream);font-weight:300;line-height:1.55}
+.info-val a{color:var(--cream);text-decoration:none;transition:color var(--transition)}
+.info-val a:hover{color:var(--gold)}
+
+.action-btns{display:flex;flex-direction:column;gap:0.85rem;margin-top:1.25rem}
+.btn-whatsapp{
+  display:flex;align-items:center;gap:0.85rem;
+  background:#25D366;color:#fff;
+  padding:1rem 1.5rem;border-radius:var(--radius-sm);
+  text-decoration:none;font-weight:700;font-size:0.97rem;
+  transition:all var(--transition);border:none;cursor:pointer;
+  font-family:var(--font-body);box-shadow:0 4px 16px rgba(37,211,102,0.25);
+}
+.btn-whatsapp:hover{background:#128C7E;transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,0.3)}
+.btn-whatsapp svg{width:22px;height:22px;flex-shrink:0}
+.btn-call{
+  display:flex;align-items:center;gap:0.85rem;
+  border:1.5px solid rgba(251,246,238,0.18);color:var(--cream);
+  padding:1rem 1.5rem;border-radius:var(--radius-sm);
+  text-decoration:none;font-weight:700;font-size:0.97rem;
+  transition:all var(--transition);background:rgba(255,255,255,0.04);
+  font-family:var(--font-body);
+}
+.btn-call:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px);background:rgba(201,146,42,0.06)}
+.btn-call svg{width:20px;height:20px}
+
+.map-wrap{
+  border-radius:var(--radius-lg);overflow:hidden;
+  border:1px solid rgba(201,146,42,0.18);margin-top:2rem;
+  box-shadow:0 8px 32px rgba(0,0,0,0.25);
+}
+.map-wrap iframe{width:100%;height:300px;border:none;display:block}
+
+/* FORM */
+.contact-form{display:flex;flex-direction:column;gap:1rem;margin-top:0}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{display:flex;flex-direction:column;gap:0.4rem;position:relative}
+.form-group label{
+  font-size:0.73rem;font-weight:700;letter-spacing:0.1em;
+  color:rgba(251,246,238,0.5);text-transform:uppercase;
+}
+.form-group input,.form-group textarea,.form-group select{
+  background:rgba(255,255,255,0.06);
+  border:1.5px solid rgba(251,246,238,0.1);
+  border-radius:var(--radius-sm);padding:0.85rem 1rem;
+  color:var(--cream);font-family:var(--font-body);font-size:0.95rem;
+  outline:none;transition:border-color var(--transition),box-shadow var(--transition);
+  -webkit-appearance:none;direction:rtl;
+}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{
+  border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,146,42,0.12);
+}
+.form-group input.error,.form-group select.error,.form-group textarea.error{
+  border-color:#C0392B;box-shadow:0 0 0 4px rgba(192,57,43,0.1);
+}
+.form-group select option{background:#2C1C06;color:var(--cream)}
+.form-group textarea{resize:vertical;min-height:110px}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(251,246,238,0.28)}
+.field-error{font-size:0.75rem;color:#E57373;margin-top:3px;display:none}
+.field-error.show{display:block}
+.btn-submit{
+  background:var(--gold);color:#fff;
+  padding:1rem 2rem;border-radius:var(--radius-sm);
+  border:none;cursor:pointer;
+  font-family:var(--font-body);font-size:1rem;font-weight:700;
+  transition:all var(--transition);
+  box-shadow:0 4px 18px rgba(201,146,42,0.3);
+  display:flex;align-items:center;justify-content:center;gap:0.5rem;
+}
+.btn-submit:hover{background:var(--gold-light);transform:translateY(-2px);box-shadow:0 8px 28px rgba(201,146,42,0.4)}
+.btn-submit:disabled{opacity:0.6;cursor:not-allowed;transform:none}
+.toast{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);
+  padding:0.85rem 1.5rem;border-radius:var(--radius-sm);
+  font-size:0.9rem;font-weight:600;z-index:1000;
+  opacity:0;visibility:hidden;
+  transition:all 0.4s ease;min-width:260px;text-align:center;
+  box-shadow:0 8px 32px rgba(0,0,0,0.2);
+}
+.toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.toast.success{background:#27AE60;color:#fff}
+.toast.error-toast{background:#C0392B;color:#fff}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--dark);padding:3.5rem 5% 2rem;
+  border-top:1px solid rgba(201,146,42,0.12);
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:3rem;margin-bottom:2.5rem;
+  padding-bottom:2.5rem;
+  border-bottom:1px solid rgba(201,146,42,0.08);
+}
+.footer-brand .flogo{
+  font-family:var(--font-display);font-size:1.45rem;
+  color:var(--cream);margin-bottom:0.85rem;display:block;
+}
+.footer-brand .flogo span{color:var(--gold)}
+.footer-brand p{font-size:0.84rem;color:rgba(251,246,238,0.38);line-height:1.75;font-weight:300}
+.footer-col h4{
+  font-size:0.76rem;font-weight:700;letter-spacing:0.12em;
+  color:var(--gold);margin-bottom:1.1rem;text-transform:uppercase;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.65rem}
+.footer-col ul li a{
+  font-size:0.86rem;color:rgba(251,246,238,0.45);
+  text-decoration:none;transition:color var(--transition),padding-right var(--transition);
+  display:block;
+}
+.footer-col ul li a:hover{color:var(--gold);padding-right:0.4rem}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:0.79rem;color:rgba(251,246,238,0.28);flex-wrap:wrap;gap:0.75rem;
+}
+.social-links{display:flex;gap:0.65rem}
+.social-links a{
+  width:38px;height:38px;border-radius:var(--radius-sm);
+  border:1px solid rgba(201,146,42,0.18);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(251,246,238,0.38);text-decoration:none;
+  font-size:0.88rem;font-weight:700;
+  transition:all var(--transition);
+}
+.social-links a:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,146,42,0.1);transform:translateY(-2px)}
+
+/* ===== FIXED FLOATING ELEMENTS ===== */
+/* Sticky WhatsApp */
+.wa-sticky{
+  position:fixed;bottom:1.75rem;right:1.75rem;z-index:400;
+  background:#25D366;color:#fff;
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 24px rgba(37,211,102,0.4);
+  text-decoration:none;font-size:1.5rem;
+  animation:waPulse 3s ease-in-out infinite;
+  transition:transform var(--transition),background var(--transition);
+}
+.wa-sticky:hover{background:#128C7E;transform:scale(1.1);animation:none}
+@keyframes waPulse{
+  0%,100%{box-shadow:0 6px 24px rgba(37,211,102,0.4)}
+  50%{box-shadow:0 6px 32px rgba(37,211,102,0.6),0 0 0 8px rgba(37,211,102,0.1)}
+}
+.wa-sticky svg{width:28px;height:28px}
+
+/* Scroll to top */
+.scroll-top{
+  position:fixed;bottom:1.75rem;left:1.75rem;z-index:400;
+  background:var(--dark);color:var(--gold);
+  width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:none;cursor:pointer;
+  box-shadow:0 4px 18px rgba(26,16,8,0.25);
+  opacity:0;visibility:hidden;transition:all var(--transition);
+  font-size:1.1rem;
+}
+.scroll-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.scroll-top:hover{background:var(--gold);color:#fff;transform:translateY(-3px)}
+
+/* ===== ANIMATIONS ===== */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.75s ease,transform 0.75s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr;padding-top:110px}
+  .hero-visual{order:-1}
+  .hero-float{left:0;top:-10px}
+  .hero-float2{right:0}
+  #about{grid-template-columns:1fr;gap:3rem}
+  .about-badge-card{left:0;top:-18px}
+  .contact-grid{grid-template-columns:1fr;gap:3rem}
+  .form-row-2{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr;gap:2rem}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero-stats{gap:1.5rem}
+  .values-grid{grid-template-columns:1fr}
+  .theme-btn,.nav-cart-btn{width:36px;height:36px}
+}
+@media(max-width:500px){
+  h1.hero-title{font-size:2.1rem}
+  .section-title{font-size:1.75rem}
+  .hero-inner{padding:95px 4% 50px}
+  #about,#menu,#contact{padding:4.5rem 4%}
+  footer{padding:2.5rem 4% 1.5rem}
+  nav{padding:0 4%}
+  .hero-btns{flex-direction:column}
+  .btn-gold,.btn-outline-light{text-align:center;justify-content:center}
+  .hero-stats{flex-direction:column;gap:1rem}
+  .wa-sticky{width:50px;height:50px;bottom:1.25rem;right:1.25rem}
+  .scroll-top{width:40px;height:40px;bottom:1.25rem;left:1.25rem}
+  .menu-cats{gap:0.4rem}
+  .cat-btn{padding:0.45rem 1rem;font-size:0.82rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LOADER ===== -->
+<div id="loader" role="status" aria-live="polite">
+  <div class="loader-logo">نيل الذهب</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+  <div class="loader-text">جارٍ تحميل تجربتك...</div>
+</div>
+
+<!-- ===== NAV ===== -->
+<nav id="navbar" role="navigation" aria-label="القائمة الرئيسية">
+  <a href="#hero" class="nav-logo" aria-label="مطعم نيل الذهب - الصفحة الرئيسية">
+    نيل <span style="color:var(--gold)">الذهب</span>
+    <span class="nav-logo-dot" aria-hidden="true"></span>
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="#hero">الرئيسية</a></li>
+    <li><a href="#about">قصتنا</a></li>
+    <li><a href="#menu">القائمة</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+    <li><a href="#contact" class="nav-cta">اطلب الآن</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:0.6rem">
+    <button class="nav-cart-btn" id="cartToggle" aria-label="سلة الطلبات">
+      🛒
+      <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+    </button>
+    <button class="theme-btn" id="themeBtn" aria-label="تغيير الوضع">🌙</button>
+    <button class="hamburger" id="burger" aria-label="فتح القائمة" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===== MOBILE NAV ===== -->
+<nav class="mobile-nav" id="mobileNav" aria-label="القائمة للجوال">
+  <a href="#hero" onclick="closeMenu()">🏠 الرئيسية</a>
+  <a href="#about" onclick="closeMenu()">📖 قصتنا</a>
+  <a href="#menu" onclick="closeMenu()">🍽️ القائمة</a>
+  <a href="#contact" onclick="closeMenu()">📞 تواصل معنا</a>
+  <a href="#contact" class="btn-gold" onclick="closeMenu()" style="justify-content:center;border-radius:8px;margin-top:0.25rem">اطلب الآن</a>
+</nav>
+
+<!-- ===== CART PANEL ===== -->
+<div class="cart-overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-label="سلة الطلبات"></div>
+<aside class="cart-panel" id="cartPanel" aria-label="سلة الطلبات">
+  <div class="cart-header">
+    <h3>🛒 سلة الطلبات</h3>
+    <button class="cart-close" id="cartClose" aria-label="إغلاق السلة">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty" id="cartEmpty">
+      <span class="cart-empty-icon">🛒</span>
+      <span>السلة فارغة</span>
+      <span style="font-size:0.82rem;opacity:0.6">أضف أطباقك المفضلة</span>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total-row">
+      <span class="cart-total-label">الإجمالي</span>
+      <span class="cart-total-val" id="cartTotal">٠ جنيه</span>
+    </div>
+    <button class="btn-cart-order" id="cartOrderBtn" onclick="orderViaWhatsapp()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      اطلب عبر واتساب
+    </button>
+    <button class="btn-cart-clear" onclick="clearCart()">🗑️ إفراغ السلة</button>
+  </div>
+</aside>
+
+<!-- ===== HERO ===== -->
+<section id="hero" aria-label="الصفحة الرئيسية">
+  <div class="hero-bg-img" role="img" aria-label="صورة أكل مصري"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="hero-badge-dot" aria-hidden="true"></span>
+        مطعم سوهاج الأول منذ ٢٠١٠
+      </div>
+      <h1 class="hero-title">
+        نكهات <span class="gold">أصيلة</span> من<br>
+        قلب <span class="underline">سوهاج</span>
+      </h1>
+      <p class="hero-sub">
+        في مطعم نيل الذهب، نقدّم لك تجربة طعام فريدة تجمع بين أشهى الأطباق المصرية الأصيلة وأجواء عائلية دافئة — لأن كل وجبة تستحق أن تكون ذكرى لا تُنسى.
+      </p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-gold">🍽️ اكتشف القائمة</a>
+        <a href="#contact" class="btn-outline-light">📅 احجز طاولتك</a>
+      </div>
+      <div class="hero-stats" role="list">
+        <div class="stat" role="listitem">
+          <span class="num">+<span class="g">١٥</span></span>
+          <span class="lbl">سنة خبرة</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="num"><span class="g">٤.٩</span>★</span>
+          <span class="lbl">تقييم الضيوف</span>
+        </div>
+        <div class="stat" role="listitem">
+          <span class="num">+<span class="g">٥٠</span></span>
+          <span class="lbl">طبق متنوع</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div style="position:relative;max-width:420px;margin:auto">
+        <div class="hero-dish-card">
+          <div class="hero-dish-img">
+            <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?w=600&q=80&auto=format&fit=crop" alt="كفتة مشوية طازجة — طبق اليوم المميز">
+          </div>
+          <div class="hero-dish-info">
+            <div class="dish-tag">⭐ طبق اليوم المميز</div>
+            <div class="dish-name">كفتة مشوية بالخضار</div>
+            <div class="dish-desc">كفتة طازجة مشوية على الفحم مع خضار موسمية وخبز بلدي</div>
+            <div class="dish-price">٨٥ <small>جنيه مصري</small></div>
+          </div>
+        </div>
+        <div class="hero-float" aria-hidden="true">
+          <span class="icon">🔥</span>طازج يومياً
+        </div>
+        <div class="hero-float2" aria-hidden="true">✅ توصيل سريع</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee-wrap" aria-hidden="true" role="presentation">
+  <div class="marquee-track">
+    <span class="marquee-item">مطبخ مصري أصيل<span class="mdot"></span></span>
+    <span class="marquee-item">مشويات طازجة<span class="mdot"></span></span>
+    <span class="marquee-item">مشروبات ساخنة وباردة<span class="mdot"></span></span>
+    <span class="marquee-item">حلويات شرقية<span class="mdot"></span></span>
+    <span class="marquee-item">توصيل في سوهاج<span class="mdot"></span></span>
+    <span class="marquee-item">اطلب الآن عبر واتساب<span class="mdot"></span></span>
+    <span class="marquee-item">مطبخ مصري أصيل<span class="mdot"></span></span>
+    <span class="marquee-item">مشويات طازجة<span class="mdot"></span></span>
+    <span class="marquee-item">مشروبات ساخنة وباردة<span class="mdot"></span></span>
+    <span class="marquee-item">حلويات شرقية<span class="mdot"></span></span>
+    <span class="marquee-item">توصيل في سوهاج<span class="mdot"></span></span>
+    <span class="marquee-item">اطلب الآن عبر واتساب<span class="mdot"></span></span>
+  </div>
+</div>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" aria-labelledby="about-title">
+  <div class="about-img-area reveal">
+    <div class="about-main-frame">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80&auto=format&fit=crop" alt="مطبخ مطعم نيل الذهب — أجواء عائلية دافئة في سوهاج">
+      <div class="about-caption">
+        <div class="year">٢٠١٠</div>
+        <div class="since">منذ خمس عشر عاماً في خدمتكم</div>
+      </div>
+    </div>
+    <div class="about-badge-card">
+      <span class="bc-icon">🏆</span>
+      <span class="bc-val">+٨٠٠٠</span>
+      <span class="bc-desc">عميل سعيد</span>
+    </div>
+  </div>
+
+  <div class="reveal" style="transition-delay:0.12s">
+    <span class="eyebrow">قصتنا</span>
+    <h2 class="section-title" id="about-title">من مطبخ بسيط إلى<br><span>وجهة سوهاج</span> الأولى</h2>
+    <p class="body-text">بدأت قصة مطعم نيل الذهب في عام ٢٠١٠ على يد الحاج محمد السيد، الذي أراد أن يقدّم للأسر السوهاجية طعاماً يشبه طعم البيت — نظيفاً، صادقاً، وبأسعار في متناول الجميع.</p>
+    <p class="body-text">اليوم، أصبح مطعمنا واحداً من أبرز معالم سوهاج الغذائية، حيث يتوافد إليه المئات أسبوعياً للاستمتاع بأشهى المشويات والأطباق المصرية الأصيلة في أجواء عائلية مريحة.</p>
+    <div class="values-grid" role="list">
+      <div class="value-card reveal" style="transition-delay:0.05s" role="listitem">
+        <div class="val-icon" aria-hidden="true">🌿</div>
+        <div><div class="val-title">مكونات طازجة يومياً</div><div class="val-text">نستقي خاماتنا من أسواق سوهاج الطازجة كل صباح بلا استثناء</div></div>
+      </div>
+      <div class="value-card reveal" style="transition-delay:0.1s" role="listitem">
+        <div class="val-icon" aria-hidden="true">👨‍🍳</div>
+        <div><div class="val-title">طهاة محترفون</div><div class="val-text">فريق من الطهاة ذوي الخبرة العالية في أسرار المطبخ المصري</div></div>
+      </div>
+      <div class="value-card reveal" style="transition-delay:0.15s" role="listitem">
+        <div class="val-icon" aria-hidden="true">🏠</div>
+        <div><div class="val-title">أجواء عائلية</div><div class="val-text">مكان مريح ومناسب للعائلات والأصدقاء في كل المناسبات</div></div>
+      </div>
+      <div class="value-card reveal" style="transition-delay:0.2s" role="listitem">
+        <div class="val-icon" aria-hidden="true">🚀</div>
+        <div><div class="val-title">توصيل سريع</div><div class="val-text">نوصّل لأي مكان داخل مدينة سوهاج في أسرع وقت ممكن</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section id="menu" aria-labelledby="menu-title">
+  <div class="section-header reveal">
+    <span class="eyebrow">قائمة الطعام</span>
+    <h2 class="section-title" id="menu-title">اختر من <span>أشهى الأطباق</span></h2>
+    <p class="body-text">من الإفطار الدافئ إلى العشاء الفاخر — لدينا ما يناسب كل ذوق وكل وقت</p>
+  </div>
+
+  <div class="menu-controls reveal">
+    <div class="search-wrap" role="search">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input type="search" id="menuSearch" placeholder="ابحث عن طبقك المفضل..." aria-label="البحث في القائمة">
+    </div>
+    <div class="menu-cats" role="tablist" aria-label="فئات القائمة">
+      <button class="cat-btn active" data-cat="all" role="tab" aria-selected="true">الكل</button>
+      <button class="cat-btn" data-cat="breakfast" role="tab" aria-selected="false">الإفطار</button>
+      <button class="cat-btn" data-cat="main" role="tab" aria-selected="false">الوجبات الرئيسية</button>
+      <button class="cat-btn" data-cat="drinks" role="tab" aria-selected="false">المشروبات</button>
+      <button class="cat-btn" data-cat="sweets" role="tab" aria-selected="false">الحلويات</button>
+    </div>
+  </div>
+
+  <div class="menu-grid" id="menuGrid" role="list" aria-label="قائمة الأطباق">
+    <div class="no-results" id="noResults">😕 لا توجد نتائج لبحثك — جرّب كلمة مختلفة</div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" aria-labelledby="contact-title">
+  <div style="max-width:600px;position:relative;z-index:1" class="reveal">
+    <span class="eyebrow">تواصل معنا</span>
+    <h2 class="section-title" id="contact-title">نحن هنا <span>لخدمتكم</span></h2>
+    <p class="body-text">هل لديك سؤال أو تريد حجز طاولة؟ تواصل معنا الآن وسنرد عليك بأسرع وقت ممكن</p>
+  </div>
+
+  <div class="contact-grid">
+    <div class="reveal">
+      <div class="contact-info" role="list">
+        <div class="info-item" role="listitem">
+          <div class="info-icon" aria-hidden="true">📍</div>
+          <div><div class="info-label">العنوان</div><div class="info-val">شارع الجمهورية، بجوار كوبري النيل، سوهاج</div></div>
+        </div>
+        <div class="info-item" role="listitem">
+          <div class="info-icon" aria-hidden="true">⏰</div>
+          <div><div class="info-label">مواعيد العمل</div><div class="info-val">يومياً من ٦ صباحاً حتى ١٢ منتصف الليل</div></div>
+        </div>
+        <div class="info-item" role="listitem">
+          <div class="info-icon" aria-hidden="true">📞</div>
+          <div><div class="info-label">رقم الهاتف</div><div class="info-val"><a href="tel:+20XXXXXXXXXX" dir="ltr" aria-label="اتصل بنا">+20 XX XXXX XXXX</a></div></div>
+        </div>
+      </div>
+
+      <div class="action-btns">
+        <a href="https://wa.me/20XXXXXXXXXX?text=أهلاً%20مطعم%20نيل%20الذهب%2C%20أريد%20الاستفسار%20عن%20المطعم" class="btn-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="راسلنا على واتساب">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          راسلنا على واتساب
+        </a>
+        <a href="tel:+20XXXXXXXXXX" class="btn-call" aria-label="اتصل بنا الآن">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012.18 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 8.1a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          اتصل بنا الآن
+        </a>
+      </div>
+
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d55418.2!2d31.6948!3d26.5590!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14438c6249f08c7f%3A0x7a6c6b4b33e47f68!2sSohag%2C%20Egypt!5e0!3m2!1sar!2seg!4v1700000000000"
+          allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="موقع مطعم نيل الذهب — سوهاج، مصر">
+        </iframe>
+      </div>
+    </div>
+
+    <div class="reveal" style="transition-delay:0.12s">
+      <h3 style="font-family:var(--font-display);font-size:1.45rem;color:var(--cream);margin-bottom:1.5rem;font-weight:700">
+        احجز طاولتك أو اطلب الآن
+      </h3>
+      <form class="contact-form" id="bookingForm" novalidate aria-label="نموذج الحجز والطلب">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="fname">الاسم الكريم *</label>
+            <input type="text" id="fname" name="name" placeholder="محمد أحمد" autocomplete="name">
+            <span class="field-error" id="nameErr">يرجى إدخال اسمك الكريم</span>
+          </div>
+          <div class="form-group">
+            <label for="fphone">رقم الهاتف *</label>
+            <input type="tel" id="fphone" name="phone" placeholder="01XXXXXXXXX" dir="ltr" autocomplete="tel" inputmode="numeric">
+            <span class="field-error" id="phoneErr">يرجى إدخال رقم هاتف صحيح</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="ftype">نوع الطلب *</label>
+          <select id="ftype" name="type">
+            <option value="">اختر نوع الطلب...</option>
+            <option value="dine">حجز طاولة داخل المطعم</option>
+            <option value="delivery">طلب توصيل للمنزل</option>
+            <option value="event">طلب لمناسبة خاصة</option>
+            <option value="inquiry">استفسار عن القائمة</option>
+          </select>
+          <span class="field-error" id="typeErr">يرجى اختيار نوع الطلب</span>
+        </div>
+        <div class="form-group">
+          <label for="fguests">عدد الأشخاص</label>
+          <select id="fguests" name="guests">
+            <option value="">اختر العدد</option>
+            <option value="1-2">١ - ٢ شخص</option>
+            <option value="3-4">٣ - ٤ أشخاص</option>
+            <option value="5-8">٥ - ٨ أشخاص</option>
+            <option value="9+">أكثر من ٨ (حفلة / مناسبة)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="fmsg">رسالتك أو طلبك الخاص</label>
+          <textarea id="fmsg" name="message" placeholder="اكتب تفاصيل طلبك أو أي ملاحظات خاصة هنا..."></textarea>
+        </div>
+        <button type="submit" class="btn-submit" id="formSubmitBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          إرسال عبر واتساب
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer role="contentinfo">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="flogo">نيل <span>الذهب</span> ✨</span>
+      <p>مطعمك المفضل في سوهاج منذ عام ٢٠١٠ — نقدم أشهى المأكولات المصرية الأصيلة في أجواء عائلية دافئة ومريحة لا تُنسى.</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#hero">الرئيسية</a></li>
+        <li><a href="#about">قصتنا</a></li>
+        <li><a href="#menu">القائمة</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>اتصل بنا</h4>
+      <ul>
+        <li><a href="tel:+20XXXXXXXXXX">📞 +20 XX XXXX XXXX</a></li>
+        <li><a href="https://wa.me/20XXXXXXXXXX" target="_blank" rel="noopener">💬 واتساب</a></li>
+        <li><a href="#contact">📍 سوهاج، مصر</a></li>
+        <li><a href="#contact">⏰ ٦ص – ١٢م يومياً</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© ٢٠٢٥ مطعم نيل الذهب — سوهاج. جميع الحقوق محفوظة</span>
+    <div class="social-links" aria-label="وسائل التواصل الاجتماعي">
+      <a href="#" aria-label="صفحتنا على فيسبوك">f</a>
+      <a href="#" aria-label="حسابنا على انستجرام">ig</a>
+      <a href="#" aria-label="حسابنا على تيكتوك">tk</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== FLOATING ELEMENTS ===== -->
+<a href="https://wa.me/20XXXXXXXXXX?text=أهلاً%20مطعم%20نيل%20الذهب%2C%20أريد%20الاستفسار%20عن%20المطعم"
+   class="wa-sticky" target="_blank" rel="noopener noreferrer"
+   aria-label="تواصل معنا على واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<button class="scroll-top" id="scrollTopBtn" aria-label="العودة للأعلى">↑</button>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+'use strict';
+
+/* ─── MENU DATA ─── */
+const WHATSAPP_NUMBER = '20XXXXXXXXXX';
+const menuData = [
+  // Breakfast
+  {name:'فول مدمس بالزيت والليمون',cat:'breakfast',
+   desc:'فول مصري طازج مطهو ببطء مع زيت زيتون وثوم وليمون وبقدونس',
+   price:25,priceAr:'٢٥',badge:'إفطار',
+   img:'https://images.unsplash.com/photo-1512058564366-18510be2db19?w=400&q=75&auto=format&fit=crop'},
+  {name:'بيض بالبسطرمة',cat:'breakfast',
+   desc:'بيض طازج مقلي مع شرائح البسطرمة المصرية على صاج ساخن',
+   price:45,priceAr:'٤٥',badge:'مميز',
+   img:'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=400&q=75&auto=format&fit=crop'},
+  {name:'عيش بلدي بالجبنة الدمياطي',cat:'breakfast',
+   desc:'أرغفة خبز بلدي طازجة مع جبنة دمياطي وزيتون وطماطم',
+   price:30,priceAr:'٣٠',badge:'إفطار',
+   img:'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?w=400&q=75&auto=format&fit=crop'},
+  // Main
+  {name:'كفتة مشوية',cat:'main',
+   desc:'كفتة لحم بلدي مشوية على الفحم مع خبز بلدي وطحينة',
+   price:85,priceAr:'٨٥',badge:'الأكثر طلباً',
+   img:'https://images.unsplash.com/photo-1529042410759-befb1204b468?w=400&q=75&auto=format&fit=crop'},
+  {name:'حمام محشي',cat:'main',
+   desc:'حمام طازج محشو بالأرز والقمح الجريش والتوابل المصرية',
+   price:120,priceAr:'١٢٠',badge:'مميز',
+   img:'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&q=75&auto=format&fit=crop'},
+  {name:'ملوخية بالأرانب',cat:'main',
+   desc:'ملوخية ورقية خضراء مطهوة مع أرانب بلدية وثوم محمّر',
+   price:95,priceAr:'٩٥',badge:'تراثي',
+   img:'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=400&q=75&auto=format&fit=crop'},
+  {name:'شيش طاووق',cat:'main',
+   desc:'صدور دجاج مارينيت مشوية مع خضار ملوّن وصوص ثوم',
+   price:75,priceAr:'٧٥',badge:'مشويات',
+   img:'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&q=75&auto=format&fit=crop'},
+  {name:'كبدة وكوارع',cat:'main',
+   desc:'كبدة بلدية متبلة على الصاج مع كوارع هشة وخبز بلدي',
+   price:65,priceAr:'٦٥',badge:'شعبي',
+   img:'https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=75&auto=format&fit=crop'},
+  // Drinks
+  {name:'عصير قصب طازج',cat:'drinks',
+   desc:'عصير قصب سكر مستخرج طازجاً أمام العميل بالليمون والنعناع',
+   price:15,priceAr:'١٥',badge:'طازج',
+   img:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=400&q=75&auto=format&fit=crop'},
+  {name:'كركدية بارد',cat:'drinks',
+   desc:'كركدية مصري أحمر مسلوق ومبرد مع السكر وقليل من الجنزبيل',
+   price:12,priceAr:'١٢',badge:'مصري',
+   img:'https://images.unsplash.com/photo-1563227812-0ea4c22e6cc8?w=400&q=75&auto=format&fit=crop'},
+  {name:'شاي بالنعناع',cat:'drinks',
+   desc:'شاي أسود مع نعناع طازج وسكر — الكلاسيكي المصري الأصيل',
+   price:8,priceAr:'٨',badge:'ساخن',
+   img:'https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=400&q=75&auto=format&fit=crop'},
+  {name:'عرق سوس بارد',cat:'drinks',
+   desc:'مشروب عرق السوس المصري التقليدي المبرد والمحلّى بالطبيعة',
+   price:10,priceAr:'١٠',badge:'تراثي',
+   img:'https://images.unsplash.com/photo-1544145945-f90425340c7e?w=400&q=75&auto=format&fit=crop'},
+  // Sweets
+  {name:'أم علي بالمكسرات',cat:'sweets',
+   desc:'حلوى أم علي المصرية بالكريمة والمكسرات والزبيب — ساخنة',
+   price:35,priceAr:'٣٥',badge:'ساخن',
+   img:'https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=75&auto=format&fit=crop'},
+  {name:'قطايف بالقشطة',cat:'sweets',
+   desc:'قطايف رمضانية طازجة محشوة بالقشطة والمكسرات والعسل',
+   price:40,priceAr:'٤٠',badge:'مميز',
+   img:'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=400&q=75&auto=format&fit=crop'},
+  {name:'حلاوة طحينية',cat:'sweets',
+   desc:'حلاوة طحينية مصرية أصيلة مع عسل نحل ومكسرات متنوعة',
+   price:20,priceAr:'٢٠',badge:'تراثي',
+   img:'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=400&q=75&auto=format&fit=crop'},
+];
+
+/* ─── CART STATE ─── */
+let cart = [];
+
+function numToAr(n){
+  return String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+}
+
+function cartTotal(){
+  return cart.reduce((s,i)=>s+i.price*i.qty,0);
+}
+
+function updateCartUI(){
+  const count = cart.reduce((s,i)=>s+i.qty,0);
+  const countEl = document.getElementById('cartCount');
+  countEl.textContent = count;
+  countEl.classList.toggle('show', count > 0);
+
+  const body = document.getElementById('cartBody');
+  const footer = document.getElementById('cartFooter');
+  const empty = document.getElementById('cartEmpty');
+  const totalEl = document.getElementById('cartTotal');
+
+  if(cart.length === 0){
+    empty.style.display='flex';
+    footer.style.display='none';
+    body.innerHTML='';
+    body.appendChild(empty);
+    return;
+  }
+  empty.style.display='none';
+  footer.style.display='flex';
+  totalEl.textContent = numToAr(cartTotal()) + ' جنيه';
+
+  body.innerHTML = cart.map((item,idx)=>`
+    <div class="cart-item" role="listitem">
+      <div class="cart-item-name">${item.name}</div>
+      <div class="cart-qty">
+        <button class="qty-btn" onclick="changeQty(${idx},-1)" aria-label="تقليل الكمية">−</button>
+        <span class="qty-num">${numToAr(item.qty)}</span>
+        <button class="qty-btn" onclick="changeQty(${idx},1)" aria-label="زيادة الكمية">+</button>
+      </div>
+      <div class="cart-item-price">${numToAr(item.price*item.qty)} ج</div>
+    </div>
+  `).join('');
+}
+
+function addToCart(name, price, btn){
+  const ex = cart.find(i=>i.name===name);
+  if(ex){ ex.qty++; }
+  else { cart.push({name,price,qty:1}); }
+  updateCartUI();
+  btn.textContent='✓ تمت الإضافة';
+  btn.classList.add('added');
+  showToast('✅ تمت إضافة '+name+' للسلة','success');
+  setTimeout(()=>{btn.innerHTML='🛒 أضف للسلة';btn.classList.remove('added')},2000);
+}
+
+function changeQty(idx, delta){
+  cart[idx].qty += delta;
+  if(cart[idx].qty <= 0) cart.splice(idx,1);
+  updateCartUI();
+}
+
+function clearCart(){
+  cart=[];
+  updateCartUI();
+  showToast('🗑️ تم إفراغ السلة','success');
+}
+
+function orderViaWhatsapp(){
+  if(cart.length===0) return;
+  let msg = 'مرحباً مطعم نيل الذهب 🌟\nأريد الطلب التالي:\n\n';
+  cart.forEach(i=>{ msg += `• ${i.name} × ${i.qty} = ${i.price*i.qty} جنيه\n`; });
+  msg += `\nالإجمالي: ${cartTotal()} جنيه`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+/* ─── CART PANEL TOGGLE ─── */
+function openCart(){
+  document.getElementById('cartPanel').classList.add('open');
+  document.getElementById('cartOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeCartPanel(){
+  document.getElementById('cartPanel').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('cartToggle').addEventListener('click',openCart);
+document.getElementById('cartClose').addEventListener('click',closeCartPanel);
+document.getElementById('cartOverlay').addEventListener('click',closeCartPanel);
+
+/* ─── MENU RENDER ─── */
+let currentCat='all', searchQuery='';
+
+function renderMenu(){
+  const grid = document.getElementById('menuGrid');
+  const noRes = document.getElementById('noResults');
+  let items = currentCat==='all' ? menuData : menuData.filter(i=>i.cat===currentCat);
+  if(searchQuery){
+    const q = searchQuery.toLowerCase();
+    items = items.filter(i=>i.name.includes(q)||i.desc.includes(q));
+  }
+  noRes.classList.toggle('show', items.length===0);
+
+  const cards = items.map((item,i)=>`
+    <article class="menu-card" role="listitem" style="animation-delay:${i*0.06}s">
+      <div class="card-img-wrap">
+        <img src="${item.img}" alt="${item.name} — ${item.desc}" loading="lazy" width="400" height="185">
+        <div class="card-img-overlay" aria-hidden="true"></div>
+        <span class="card-badge">${item.badge}</span>
+      </div>
+      <div class="card-body">
+        <h3 class="card-name">${item.name}</h3>
+        <p class="card-desc">${item.desc}</p>
+        <div class="card-footer">
+          <div class="card-price">${item.priceAr} <span class="cur">جنيه</span></div>
+          <button class="add-cart-btn" onclick="addToCart('${item.name.replace(/'/g,"\\'")}',${item.price},this)" aria-label="إضافة ${item.name} للسلة">
+            🛒 أضف للسلة
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+  grid.innerHTML = cards + noRes.outerHTML;
+}
+
+/* Category tabs */
+document.querySelectorAll('.cat-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.cat-btn').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected','true');
+    currentCat = btn.dataset.cat;
+    renderMenu();
+  });
+});
+
+/* Search */
+document.getElementById('menuSearch').addEventListener('input', e=>{
+  searchQuery = e.target.value.trim();
+  renderMenu();
+});
+
+renderMenu();
+
+/* ─── NAV SCROLL ─── */
+let lastScroll=0;
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY;
+  const nav=document.getElementById('navbar');
+  nav.classList.toggle('scrolled',s>40);
+  document.getElementById('scrollTopBtn').classList.toggle('show',s>400);
+  lastScroll=s;
+},{passive:true});
+
+/* ─── MOBILE NAV ─── */
+const burger=document.getElementById('burger');
+const mobileNav=document.getElementById('mobileNav');
+burger.addEventListener('click',()=>{
+  const isOpen=mobileNav.classList.toggle('open');
+  burger.classList.toggle('open',isOpen);
+  burger.setAttribute('aria-expanded',isOpen);
+});
+function closeMenu(){
+  mobileNav.classList.remove('open');
+  burger.classList.remove('open');
+  burger.setAttribute('aria-expanded','false');
+}
+document.querySelectorAll('.mobile-nav a').forEach(a=>a.addEventListener('click',closeMenu));
+
+/* ─── SCROLL TO TOP ─── */
+document.getElementById('scrollTopBtn').addEventListener('click',()=>{
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ─── SCROLL REVEAL ─── */
+const revealObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealObs.unobserve(e.target)}});
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+/* ─── DARK MODE ─── */
+const themeBtn=document.getElementById('themeBtn');
+const saved=localStorage.getItem('theme')||'light';
+if(saved==='dark'){document.documentElement.setAttribute('data-theme','dark');themeBtn.textContent='☀️'}
+themeBtn.addEventListener('click',()=>{
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme',isDark?'light':'dark');
+  themeBtn.textContent=isDark?'🌙':'☀️';
+  localStorage.setItem('theme',isDark?'light':'dark');
+});
+
+/* ─── TOAST ─── */
+let toastTimer;
+function showToast(msg,type='success'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className=`toast show ${type==='error'?'error-toast':'success'}`;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+/* ─── FORM VALIDATION + WHATSAPP SUBMIT ─── */
+document.getElementById('bookingForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('fname');
+  const phone=document.getElementById('fphone');
+  const type=document.getElementById('ftype');
+  const guests=document.getElementById('fguests');
+  const msg=document.getElementById('fmsg');
+  let valid=true;
+
+  const setErr=(el,errId,show)=>{
+    el.classList.toggle('error',show);
+    document.getElementById(errId).classList.toggle('show',show);
+  };
+
+  setErr(name,'nameErr',name.value.trim().length<2);
+  if(name.value.trim().length<2) valid=false;
+
+  const phoneRx=/^(01)[0-9]{9}$/;
+  setErr(phone,'phoneErr',!phoneRx.test(phone.value.trim()));
+  if(!phoneRx.test(phone.value.trim())) valid=false;
+
+  setErr(type,'typeErr',!type.value);
+  if(!type.value) valid=false;
+
+  if(!valid){ showToast('يرجى تصحيح الأخطاء أولاً','error'); return; }
+
+  const btn=document.getElementById('formSubmitBtn');
+  btn.disabled=true;
+  btn.innerHTML='⏳ جارٍ الإرسال...';
+
+  const typeLabels={dine:'حجز طاولة داخل المطعم',delivery:'طلب توصيل للمنزل',event:'طلب لمناسبة خاصة',inquiry:'استفسار عن القائمة'};
+  const waMsg = [
+    '📩 طلب جديد من الموقع الإلكتروني',
+    `👤 الاسم: ${name.value.trim()}`,
+    `📞 الهاتف: ${phone.value.trim()}`,
+    `📋 نوع الطلب: ${typeLabels[type.value]||type.value}`,
+    guests.value ? `👥 عدد الأشخاص: ${guests.options[guests.selectedIndex].text}` : '',
+    msg.value.trim() ? `💬 ملاحظات: ${msg.value.trim()}` : '',
+  ].filter(Boolean).join('\n');
+
+  setTimeout(()=>{
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`,'_blank');
+    showToast('🎉 سيتم فتح واتساب لإرسال طلبك!','success');
+    btn.disabled=false;
+    btn.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> إرسال عبر واتساب';
+    e.target.reset();
+    ['fname','fphone','ftype'].forEach(id=>{document.getElementById(id).classList.remove('error')});
+  },800);
+});
+
+/* ─── LOADER ─── */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{document.getElementById('loader').classList.add('hidden')},1900);
+});
+
+/* ─── ACTIVE NAV LINK ON SCROLL ─── */
+const sections=['hero','about','menu','contact'];
+const navLinks=document.querySelectorAll('.nav-links a:not(.nav-cta)');
+const secObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(a=>a.classList.remove('active'));
+      const active=document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if(active) active.classList.add('active');
+    }
+  });
+},{threshold:0.4});
+sections.forEach(id=>{const el=document.getElementById(id);if(el)secObs.observe(el)});
+
+/* init cart UI */
+updateCartUI();
+</script>
+</body>
+</html>
